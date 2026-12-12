@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -145,6 +144,35 @@
             margin: 0;
         }
 
+        .inductor-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .inductor-gallery figure {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .inductor-gallery img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #14243a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .inductor-gallery figcaption {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            opacity: 0.75;
+            margin-top: 10px;
+        }
+
         .component-list {
             margin-top: 25px;
             display: flex;
@@ -223,7 +251,8 @@
         }
 
         @media (max-width: 750px) {
-            .stages-grid {
+            .stages-grid,
+            .inductor-gallery {
                 grid-template-columns: 1fr;
             }
 
@@ -373,6 +402,30 @@
                     </p>
 
                 </article>
+
+            </div>
+
+            <div class="inductor-gallery">
+
+                <figure>
+                    <img
+                        src="custom-inductor-vertical.jpg"
+                        alt="Self-made enameled copper wire inductor showing windings and leads"
+                    >
+                    <figcaption>
+                        Self-made inductor wound with enameled copper wire and soldered leads for the LC tuner.
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img
+                        src="custom-inductor-horizontal.jpg"
+                        alt="Horizontal view of self-made inductor and lead connections"
+                    >
+                    <figcaption>
+                        Full view of the hand-wound coil, center tape wrap, and lead terminations.
+                    </figcaption>
+                </figure>
 
             </div>
 
