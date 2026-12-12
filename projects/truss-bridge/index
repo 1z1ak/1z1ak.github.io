@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wooden Truss Bridge | IZIAK KWAN</title>
+    <meta name="description" content="ENSC 385 structural design, CAD/FEA, fabrication, and load testing of a stirrer-stick and paperclip bridge.">
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .project-detail {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 65px 8%;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--blue);
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .project-hero {
+            max-width: 900px;
+        }
+
+        .project-hero h1 {
+            font-size: clamp(40px, 5vw, 62px);
+            line-height: 1.12;
+            margin: 12px 0 22px;
+        }
+
+        .project-intro,
+        .project-section p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 880px;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            margin: 38px 0 65px;
+            padding: 25px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-meta strong {
+            display: block;
+            color: var(--blue);
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .project-meta span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .project-section {
+            margin-top: 65px;
+        }
+
+        .project-section h2 {
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .project-gallery figure,
+        .feature-image {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .project-gallery img,
+        .feature-image img {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            background: #14243a;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+
+        .feature-image img {
+            max-height: 440px;
+            height: auto;
+            margin-top: 24px;
+        }
+
+        figcaption {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .project-video {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            margin-top: 24px;
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+
+        .metrics-table th,
+        .metrics-table td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .metrics-table th {
+            color: var(--blue);
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .project-end {
+            margin-top: 80px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 750px) {
+            .project-meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a href="../../index.html" class="logo">IZIAK KWAN<span>.</span></a>
+        <div class="nav-links">
+            <a href="../../index.html#projects">Projects</a>
+            <a href="../../index.html#skills">Skills</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../documents/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume ↗</a>
+        </div>
+    </nav>
+</header>
+
+<main class="project-detail">
+    <a href="../../index.html#projects" class="back-link">← Back to all projects</a>
+
+    <section class="project-hero">
+        <p class="section-eyebrow">STRUCTURAL DESIGN · STATICS &amp; MECHANICS OF MATERIALS</p>
+        <h1>Truss Bridge Prototype</h1>
+        <p class="project-intro">
+            Designed, analyzed, fabricated, and load-tested a lightweight wooden stirrer-stick and paperclip
+            bridge for ENSC 385 spanning a 700 mm clear gap while meeting deck, clearance, and pin-joint constraints.
+        </p>
+    </section>
+
+    <div class="project-meta">
+        <div><strong>COURSE</strong><span>ENSC 385</span></div>
+        <div><strong>MATERIALS</strong><span>Stirrer Sticks &amp; Paperclips</span></div>
+        <div><strong>TOOLS</strong><span>SolidWorks · FEA · Statics</span></div>
+        <div><strong>CLEAR SPAN</strong><span>700 mm</span></div>
+    </div>
+
+    <section class="project-section">
+        <h2>01. Design &amp; Geometry</h2>
+        <p>
+            Summarize your truss profile, member sizing, deck width/clearance compliance, and how your team
+            evaluated axial loading, bending, and compression/buckling risks.
+        </p>
+        <div class="project-gallery">
+            <figure>
+                <img src="cad-layout.jpg" alt="Bridge truss layout and dimensions">
+                <figcaption>Structural layout and dimensional planning for the span.</figcaption>
+            </figure>
+            <figure>
+                <img src="cad-model.jpg" alt="3D model of the bridge structure">
+                <figcaption>3D structural model used to verify geometry and member arrangement.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="project-section">
+        <h2>02. Fabrication &amp; Assembly</h2>
+        <p>
+            Describe how sticks were prepared and pinned with paperclips without adhesives, plus any assembly
+            challenges encountered during construction.
+        </p>
+        <div class="project-gallery">
+            <figure>
+                <img src="assembly-progress.jpg" alt="Bridge assembly on workspace table">
+                <figcaption>Pinning and assembling truss members during fabrication.</figcaption>
+            </figure>
+            <figure>
+                <img src="final-bridge.jpg" alt="Completed bridge prior to load testing">
+                <figcaption>Completed bridge structure prior to testing.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="project-section">
+        <h2>03. Load Testing &amp; Predictions</h2>
+        <p>
+            Replace the placeholders below with your measured test data, analytical truss/beam calculations,
+            and SolidWorks Simulation results.
+        </p>
+        <table class="metrics-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Predicted (Analytical / FEA)</th>
+                    <th>Measured / Observed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bridge Mass</td>
+                    <td>[e.g., TBD g]</td>
+                    <td>[e.g., TBD g]</td>
+                </tr>
+                <tr>
+                    <td>Failure Load</td>
+                    <td>[e.g., TBD N]</td>
+                    <td>[e.g., TBD N]</td>
+                </tr>
+                <tr>
+                    <td>Midspan Deflection</td>
+                    <td>[e.g., TBD mm]</td>
+                    <td>[e.g., TBD mm]</td>
+                </tr>
+                <tr>
+                    <td>First Failure Mode &amp; Location</td>
+                    <td>[e.g., Buckling / Joint / Bending]</td>
+                    <td>[Observed failure location &amp; mode]</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <video class="project-video" controls preload="metadata">
+            <source src="load-test.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+        <figcaption>Incremental midspan load test until structural failure.</figcaption>
+    </section>
+
+    <section class="project-section">
+        <h2>04. Post-Test Reflection &amp; Improvements</h2>
+        <p>
+            Compare your analytical and FEA predictions against what happened during the test, explain the
+            governing failure mechanism, and note what you would change in a future iteration.
+        </p>
+    </section>
+
+    <div class="project-end">
+        <a href="../../index.html#projects" class="back-link">← Back to all projects</a>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 IZIAK KWAN · ENGINEERING PORTFOLIO</p>
+    <a href="../../index.html">Back to home ↑</a>
+</footer>
+</body>
+</html>
