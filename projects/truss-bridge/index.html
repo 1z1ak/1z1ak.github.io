@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wooden Truss Bridge | IZIAK KWAN</title>
-    <meta name="description" content="ENSC 385 structural design, CAD/FEA, fabrication, and load testing of a stirrer-stick and paperclip bridge.">
+    <title>Truss Bridge | IZIAK KWAN</title>
+    <meta name="description" content="ENSC 385 700 mm birch stirrer-stick and paper-clip bridge: structural analysis, SolidWorks CAD/FEA, fabrication, and load testing.">
     <link rel="stylesheet" href="../../style.css">
     <style>
         .project-detail {
@@ -70,6 +70,11 @@
             margin-bottom: 18px;
         }
 
+        .project-section h3 {
+            font-size: 18px;
+            margin: 24px 0 10px;
+        }
+
         .project-gallery {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,6 +123,30 @@
             border-radius: 8px;
         }
 
+        .info-box {
+            background: rgba(56, 189, 248, 0.045);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--blue);
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin-top: 24px;
+        }
+
+        .info-box p {
+            margin: 0;
+        }
+
+        .project-list {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            padding-left: 22px;
+        }
+
+        .project-list li {
+            margin-bottom: 8px;
+        }
+
         .metrics-table {
             width: 100%;
             border-collapse: collapse;
@@ -144,6 +173,53 @@
             margin-top: 80px;
             padding-top: 28px;
             border-top: 1px solid var(--border);
+        }
+
+        .image-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow: auto;
+        }
+
+        .image-lightbox.active {
+            display: flex;
+        }
+
+        .image-lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+        }
+
+        .image-lightbox .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 38px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 100000;
+        }
+
+        .image-lightbox .zoom-hint {
+            position: fixed;
+            bottom: 18px;
+            color: white;
+            font-size: 13px;
+            opacity: 0.7;
+            pointer-events: none;
         }
 
         @media (max-width: 750px) {
@@ -175,90 +251,120 @@
 
     <section class="project-hero">
         <p class="section-eyebrow">STRUCTURAL DESIGN · STATICS &amp; MECHANICS OF MATERIALS</p>
-        <h1>Truss Bridge Prototype</h1>
+        <h1>Truss Bridge</h1>
         <p class="project-intro">
-            Designed, analyzed, fabricated, and load-tested a lightweight wooden stirrer-stick and paperclip
-            bridge for ENSC 385 spanning a 700 mm clear gap while meeting deck, clearance, and pin-joint constraints.
+            Designed, modeled, fabricated, and tested a 700 mm clear-span bowstring Pratt truss bridge
+            for ENSC 385 using birch stirrer sticks and paper-clip pins with no adhesives.
         </p>
     </section>
 
     <div class="project-meta">
-        <div><strong>COURSE</strong><span>ENSC 385</span></div>
-        <div><strong>MATERIALS</strong><span>Stirrer Sticks &amp; Paperclips</span></div>
-        <div><strong>TOOLS</strong><span>SolidWorks · FEA · Statics</span></div>
-        <div><strong>CLEAR SPAN</strong><span>700 mm</span></div>
+        <div><strong>COURSE</strong><span>ENSC 385 (Group 10)</span></div>
+        <div><strong>MY ROLE</strong><span>CAD &amp; FEA, Build, Report</span></div>
+        <div><strong>FAILURE LOAD</strong><span>19.62 N (2.00 kg)</span></div>
+        <div><strong>PREDICTED</strong><span>22.2 N (5.0 lb)</span></div>
     </div>
 
     <section class="project-section">
         <h2>01. Design &amp; Geometry</h2>
         <p>
-            Summarize your truss profile, member sizing, deck width/clearance compliance, and how your team
-            evaluated axial loading, bending, and compression/buckling risks.
+            After evaluating four truss concepts and comparing them in a decision matrix, our team selected a
+            bowstring Pratt truss with smaller 40 mm panels near midspan and supports, wider 60–80 mm panels in
+            between, and a 121 mm pin-to-pin crown height (130.2 mm overall height across an 880 mm length).
+        </p>
+        <p>
+            All 110 mm cross-pieces were mounted on edge for higher bending resistance around the 22 × 22 mm
+            midspan loading anchor opening, while deck diagonals and midspan top bracing maintained lateral stability
+            and clearance for a toy truck.
         </p>
         <div class="project-gallery">
             <figure>
-                <img src="cad-layout.jpg" alt="Bridge truss layout and dimensions">
-                <figcaption>Structural layout and dimensional planning for the span.</figcaption>
+                <img src="cad-layout.jpg" alt="Bowstring Pratt truss geometry and layout">
+                <figcaption>Truss layout and member dimensions used during structural planning.</figcaption>
             </figure>
             <figure>
-                <img src="cad-model.jpg" alt="3D model of the bridge structure">
-                <figcaption>3D structural model used to verify geometry and member arrangement.</figcaption>
+                <img src="cad-model.jpg" alt="3D SolidWorks bridge assembly model">
+                <figcaption>3D SolidWorks assembly model of the bowstring Pratt truss bridge.</figcaption>
             </figure>
+            <figure>
+                <img src="solidworks-drawing.png" alt="Multi-view SolidWorks drawing of Final Bridge">
+                <figcaption>Multi-view SolidWorks drawing (Final Bridge.SLDDRW) showing orthographic and isometric views.</figcaption>
+            </figure>
+            <figure>
+                <img src="solidworks-dimensions.png" alt="Dimensioned 3D SolidWorks bridge assembly">
+                <figcaption>Dimensioned SolidWorks assembly showing 880.0 mm length and 130.2 mm height.</figcaption>
+            </figure>
+        </div>
+        <div class="info-box">
+            <p>
+                <strong>My contribution:</strong> Co-developed the SolidWorks CAD model and simulation setup,
+                participated in cutting, drilling, and assembling the stick-and-paperclip structure, and
+                co-authored the technical report.
+            </p>
         </div>
     </section>
 
     <section class="project-section">
-        <h2>02. Fabrication &amp; Assembly</h2>
+        <h2>02. Structural Analysis &amp; Fabrication</h2>
         <p>
-            Describe how sticks were prepared and pinned with paperclips without adhesives, plus any assembly
-            challenges encountered during construction.
+            Using method-of-joints equilibrium and weak-axis Euler buckling (E = 10 GPa conservative hand estimate,
+            K = 1.0), we identified the 126 mm middle-panel compression diagonals as the critical members, predicting
+            failure at 22.2 N (5.0 lb). A SolidWorks Simulation model using Yellow Birch properties (E = 13.9 GPa)
+            gave a stiffer upper-bound buckling estimate of roughly 31 N.
+        </p>
+        <p>
+            During fabrication, sticks were drilled with a 1/16 in. bit, sanded round at cut ends, and joined
+            strictly through holes with uncoated paper-clip pins without adhesives.
         </p>
         <div class="project-gallery">
             <figure>
-                <img src="assembly-progress.jpg" alt="Bridge assembly on workspace table">
-                <figcaption>Pinning and assembling truss members during fabrication.</figcaption>
+                <img src="assembly-progress.jpg" alt="Assembling stirrer stick truss members">
+                <figcaption>Fabricating and pinning truss members on the workspace table.</figcaption>
             </figure>
             <figure>
-                <img src="final-bridge.jpg" alt="Completed bridge prior to load testing">
-                <figcaption>Completed bridge structure prior to testing.</figcaption>
+                <img src="final-bridge.jpg" alt="Completed birch bridge structure">
+                <figcaption>Completed bowstring Pratt truss bridge prior to testing.</figcaption>
             </figure>
         </div>
+        <figure class="feature-image">
+            <img src="thumbnail.jpg" alt="Completed bridge positioned for inspection">
+            <figcaption>Completed bridge structure showing the arched top chord and web bracing.</figcaption>
+        </figure>
     </section>
 
     <section class="project-section">
-        <h2>03. Load Testing &amp; Predictions</h2>
+        <h2>03. Load Testing &amp; Results</h2>
         <p>
-            Replace the placeholders below with your measured test data, analytical truss/beam calculations,
-            and SolidWorks Simulation results.
+            Across the 700 mm clear span, the bridge carried a peak load of 2.00 kg (19.62 N) — within 11.8%
+            of our 22.2 N analytical prediction — before failing by sideways twisting and breaking at the side truss.
         </p>
         <table class="metrics-table">
             <thead>
                 <tr>
                     <th>Metric</th>
-                    <th>Predicted (Analytical / FEA)</th>
-                    <th>Measured / Observed</th>
+                    <th>Analytical (E = 10 GPa)</th>
+                    <th>FEA (E = 13.9 GPa)</th>
+                    <th>Experimental</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Bridge Mass</td>
-                    <td>[e.g., TBD g]</td>
-                    <td>[e.g., TBD g]</td>
-                </tr>
-                <tr>
                     <td>Failure Load</td>
-                    <td>[e.g., TBD N]</td>
-                    <td>[e.g., TBD N]</td>
+                    <td>22.2 N (5.0 lb)</td>
+                    <td>~31 N (stiff pins)</td>
+                    <td>19.62 N (2.00 kg, -11.8%)</td>
                 </tr>
                 <tr>
-                    <td>Midspan Deflection</td>
-                    <td>[e.g., TBD mm]</td>
-                    <td>[e.g., TBD mm]</td>
+                    <td>Governing Location</td>
+                    <td>126 mm middle diagonals</td>
+                    <td>Middle diagonals</td>
+                    <td>Side truss / outer slope</td>
                 </tr>
                 <tr>
-                    <td>First Failure Mode &amp; Location</td>
-                    <td>[e.g., Buckling / Joint / Bending]</td>
-                    <td>[Observed failure location &amp; mode]</td>
+                    <td>Failure Mode</td>
+                    <td>In-plane buckling</td>
+                    <td>Elastic buckling</td>
+                    <td>Sideways twisting &amp; break</td>
                 </tr>
             </tbody>
         </table>
@@ -267,15 +373,20 @@
             <source src="load-test.mp4" type="video/mp4">
             Your browser does not support video playback.
         </video>
-        <figcaption>Incremental midspan load test until structural failure.</figcaption>
+        <figcaption>Midspan load test progression and structural failure.</figcaption>
     </section>
 
     <section class="project-section">
-        <h2>04. Post-Test Reflection &amp; Improvements</h2>
+        <h2>04. Takeaways &amp; Recommended Improvements</h2>
         <p>
-            Compare your analytical and FEA predictions against what happened during the test, explain the
-            governing failure mechanism, and note what you would change in a future iteration.
+            Leaving the outer top-chord slopes unbraced laterally for toy-truck clearance—combined with small
+            out-of-plane pin-joint play and stick eccentricity—allowed sideways twist before pure in-plane buckling.
         </p>
+        <ul class="project-list">
+            <li>Add lateral bracing and an on-edge cross-piece at x = ±280 mm while keeping end portals clear.</li>
+            <li>Use a straight-sided peak profile (50 mm at supports to 133 mm at midspan) to lower diagonal force and target ~43 N capacity.</li>
+            <li>Double-stack critical compression sticks and trim 90 mm table overhangs down to 35 mm.</li>
+        </ul>
     </section>
 
     <div class="project-end">
@@ -287,5 +398,58 @@
     <p>© 2026 IZIAK KWAN · ENGINEERING PORTFOLIO</p>
     <a href="../../index.html">Back to home ↑</a>
 </footer>
+
+<div class="image-lightbox" id="imageLightbox">
+    <button class="close-lightbox" id="closeLightbox" aria-label="Close image viewer">&times;</button>
+    <img id="lightboxImage" src="" alt="Enlarged project image">
+    <div class="zoom-hint">Scroll to zoom · Double-click to zoom · Click outside to close</div>
+</div>
+
+<script>
+    const lightbox = document.getElementById("imageLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeButton = document.getElementById("closeLightbox");
+    let zoom = 1;
+
+    document.querySelectorAll(".project-detail img").forEach(image => {
+        image.addEventListener("click", () => {
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+            zoom = 1;
+            lightboxImage.style.transform = "scale(1)";
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    });
+
+    function closeViewer() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        zoom = 1;
+        lightboxImage.style.transform = "scale(1)";
+    }
+
+    closeButton.addEventListener("click", closeViewer);
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeViewer();
+    });
+    lightbox.addEventListener("wheel", event => {
+        if (!lightbox.classList.contains("active")) return;
+        event.preventDefault();
+        zoom += event.deltaY < 0 ? 0.2 : -0.2;
+        zoom = Math.min(Math.max(zoom, 1), 5);
+        lightboxImage.style.transform = `scale(${zoom})`;
+    }, { passive: false });
+    lightboxImage.addEventListener("dblclick", () => {
+        zoom = zoom === 1 ? 2 : 1;
+        lightboxImage.style.transform = `scale(${zoom})`;
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeViewer();
+    });
+</script>
 </body>
 </html>
+```[cite: 12, 13, 14, 15, 16, 17, 18, 19, 20]
+
+Make sure `solidworks-drawing.png` and `solidworks-dimensions.png` are saved inside `projects/ensc385-bridge/` alongside your other renamed files[cite: 19, 20]. Let me know if you want the full updated root `index.html` as well!
