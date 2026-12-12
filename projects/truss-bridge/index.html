@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Truss Bridge | IZIAK KWAN</title>
-    <meta name="description" content="ENSC 385 Fall 2026 700 mm birch stirrer-stick and paper-clip bowstring Pratt truss bridge: structural analysis, SolidWorks CAD/FEA, fabrication, and load testing.">
+    <meta name="description" content="ENSC 385 Fall 2026 700 mm birch stirrer-stick and paper-clip bowstring Pratt truss bridge: structural analysis, SolidWorks CAD/FEA, fabrication, load testing, and full group report.">
     <link rel="stylesheet" href="../../style.css">
     <style>
         .project-detail {
@@ -21,7 +21,7 @@
         }
 
         .project-hero {
-            max-width: 900px;
+            max-width: 920px;
         }
 
         .project-hero h1 {
@@ -35,7 +35,39 @@
             color: var(--muted);
             font-size: 15px;
             line-height: 1.9;
-            max-width: 880px;
+            max-width: 900px;
+        }
+
+        .report-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .report-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 6px;
+            background: var(--blue);
+            color: #07111f;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .report-button-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            color: var(--blue);
+            font-size: 14px;
+            text-decoration: none;
         }
 
         .project-meta {
@@ -72,7 +104,7 @@
 
         .project-section h3 {
             font-size: 18px;
-            margin: 24px 0 10px;
+            margin: 26px 0 10px;
         }
 
         .project-gallery {
@@ -147,17 +179,21 @@
             margin-bottom: 8px;
         }
 
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 22px;
+        }
+
         .metrics-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 24px;
             font-size: 14px;
         }
 
         .metrics-table th,
         .metrics-table td {
             text-align: left;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border-bottom: 1px solid var(--border);
             color: var(--text-secondary);
         }
@@ -165,7 +201,7 @@
         .metrics-table th {
             color: var(--blue);
             font-size: 12px;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             text-transform: uppercase;
         }
 
@@ -253,35 +289,246 @@
         <p class="section-eyebrow">STRUCTURAL DESIGN · STATICS &amp; MECHANICS OF MATERIALS</p>
         <h1>Truss Bridge</h1>
         <p class="project-intro">
-            Designed, analyzed, fabricated, and tested a 700 mm clear-span bowstring Pratt truss bridge
-            (880 mm overall length) for ENSC 385 Group 10 using yellow birch stirrer sticks (140 × 6 × 1.1 mm)
-            and uncoated paper-clip pins with zero adhesives.
+            Designed, analyzed, fabricated, and load-tested a 700 mm clear-span bowstring Pratt truss bridge
+            (880 mm overall length) for ENSC 385 (Fall 2026, Group 10) at Simon Fraser University using birch
+            stirrer sticks (140 × 6 × 1.1 mm) and uncoated paper-clip pins with zero adhesives.
         </p>
+        <div class="report-actions">
+            <a href="ENSC_385_Project_Report.pdf" target="_blank" rel="noopener noreferrer" class="report-button">
+                View Group Report PDF ↗
+            </a>
+            <a href="#report-details" class="report-button-secondary">
+                Read Full Report Summary ↓
+            </a>
+        </div>
     </section>
 
     <div class="project-meta">
-        <div><strong>COURSE</strong><span>ENSC 385 · Group 10</span></div>
+        <div><strong>COURSE &amp; TEAM</strong><span>ENSC 385 · Group 10 (Fall 2026)</span></div>
         <div><strong>MY ROLE</strong><span>CAD &amp; FEA · Build · Report</span></div>
         <div><strong>FAILURE LOAD</strong><span>19.62 N (2.00 kg)</span></div>
         <div><strong>PREDICTED</strong><span>22.2 N (5.0 lb)</span></div>
     </div>
 
+    <section id="report-details" class="project-section">
+        <h2>01. Objectives, Constraints &amp; Team Roles</h2>
+        <p>
+            Instructed by Dr. Shervin Jannesar with TA Negar Hosseini, this project required designing, analyzing,
+            building, and destructively testing a lightweight bridge spanning a 700 mm gap between two tables with
+            identifiable members governed by axial loading, bending, and compression/buckling. Group 10 members were
+            Bhavan Thandi, Krei Puguan, Iziak Kwan, Josee Ng, and Ben Wigmore—with Josee Ng and Ben Wigmore
+            leading conceptual design, Ben Wigmore performing hand calculations, Iziak Kwan and Krei Puguan building
+            the SolidWorks CAD model and simulation setup, Josee Ng, Iziak Kwan, and Ben Wigmore cutting, drilling,
+            and assembling the bridge, and Josee Ng, Bhavan Thandi, Krei Puguan, and Iziak Kwan authoring the report.
+        </p>
+        <p>
+            Pre-drilled factory holes on the supplied birch stirrer sticks averaged ~124 mm apart (ranging 122–127 mm).
+            Because drilling a new hole too close to a factory hole splits the wood, 126 mm set the practical maximum
+            length for any single-piece member, and we built from the supplied stick batch without purchasing extra sticks.
+        </p>
+
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Requirement</th>
+                        <th>Specification &amp; Design Choice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Clear span between supports</td>
+                        <td>700 mm between table edges (880 mm total bridge length; 90 mm overhang per table)</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Minimum clear runway width</td>
+                        <td>100 mm clear width (104 mm truss center-to-center spacing; 110 mm pin-to-pin cross-pieces)</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Minimum clear height above deck</td>
+                        <td>&gt; 125 mm envelope (121 mm pin-to-pin crown height; 130.2 mm outer height)</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Maximum depth below deck</td>
+                        <td>125 mm max (0 mm below deck; entire truss sits above bottom chord)</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Maximum overall bridge width</td>
+                        <td>150 mm max (116 mm outer width including bent paper-clip tails)</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Material</td>
+                        <td>Birch stirrer sticks (140 × 6 × 1.1 mm); 200 supplied, 300 max allowed</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Stick modifications</td>
+                        <td>Max 2 holes per stick, hole diameter ≤ 1/16 in. (1.59 mm), cut ends sanded round</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Connections</td>
+                        <td>Uncoated paper clips used strictly as pins through stick holes; never linked, wrapped, or glued</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Supports</td>
+                        <td>Bridge rests freely on tables with no clamping or lateral wedging</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Runway</td>
+                        <td>Smooth enough for a toy truck to cross (4 longitudinal stick lines)</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Loading hole</td>
+                        <td>22 × 22 mm square opening at midspan for the vertical loading anchor</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section class="project-section">
-        <h2>01. Concept Selection &amp; CAD Geometry</h2>
+        <h2>02. Concept Generation, Selection &amp; Final Geometry</h2>
         <p>
-            Before finalizing our structure, we evaluated four truss concepts—a Howe through truss, a Pratt through
-            truss, an underslung queen-post truss, and a bowstring Pratt truss—scoring each from 1 to 5 across
-            load path, buckling resistance, manufacturability, mass, stiffness, and originality. The bowstring Pratt
-            truss tied for the top score (22/30) and allowed us to use smaller 40 mm panels near midspan and
-            supports with 60–80 mm panels in between while keeping web diagonals within single-stick lengths.
+            We evaluated four concepts prior to our instructor check-in: (1) a Howe through truss (checked with six
+            118 mm bays / 708 mm span and 127 mm height at 65°, giving F_diag = -0.552P compression and F_vert = +0.500P
+            tension, creating high buckling risk in long compression diagonals); (2) a Pratt through truss (putting long
+            diagonals in tension, but a full 125 mm height across the span would exceed the 124 mm hole spacing and
+            require spliced members); (3) an underslung queen-post truss (light and open above deck, but bottom deck
+            chords experience combined compression and bending from the load anchor); and (4) a bowstring Pratt truss
+            (selected for its arched top compression chord above the deck and Pratt web diagonals, keeping end heights
+            low enough for single-stick diagonals while increasing depth near midspan).
         </p>
         <p>
-            The final bridge spans 700 mm between table edges (880 mm total length with 90 mm overhangs) at a
-            104 mm center-to-center truss spacing (100 mm clear deck width) and rises from 50 mm at the table
-            edges to a 121 mm pin-to-pin crown (130.2 mm overall height). All 110 mm cross-pieces were mounted on
-            edge (5.45× higher bending section modulus than flat) around the 22 × 22 mm midspan loading hole,
-            with alternating 123.8 mm deck diagonals and midspan top bracing maintaining toy-truck clearance.
+            Following Dr. Jannesar's check-in feedback that prior bridges often failed near supports and that smaller
+            edge/midspan panels with wider intermediate panels help, our final design uses 40 mm panels at midspan
+            (x = 0, ±40 mm) and near supports (x = ±280, ±320, ±360 mm) with 60–80 mm panels in between. The top
+            chord rises from 50 mm pin-to-pin at the table edges (x = ±350 mm) to a three-panel crown at 121 mm
+            pin-to-pin (130.2 mm outer height). Alternating 123.8 mm deck diagonals (/\/\/ pattern) resist sway in
+            either direction, top cross-pieces and diagonals stay within x = ±240 mm for toy-truck vertical clearance,
+            four longitudinal stick lines form the runway, and two 40 mm unperforated pieces spaced 22 mm apart frame
+            the 22 × 22 mm midspan loading hole.
         </p>
+
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Load Path</th>
+                        <th>Buckling</th>
+                        <th>Mfg.</th>
+                        <th>Mass</th>
+                        <th>Stiff.</th>
+                        <th>Orig.</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pratt / Howe Through Truss</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>Pratt Deck Truss (Below Deck)</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>3</td>
+                        <td>3</td>
+                        <td>3</td>
+                        <td>22</td>
+                    </tr>
+                    <tr>
+                        <td>Underslung Queen-Post</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>18</td>
+                    </tr>
+                    <tr>
+                        <td>Bowstring Pratt (Selected)</td>
+                        <td>5</td>
+                        <td>3</td>
+                        <td>3</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>22</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Truss Member Lengths &amp; Counts (Per Single Truss)</h3>
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Hole-to-Hole Length (mm)</th>
+                        <th>28</th>
+                        <th>40</th>
+                        <th>41</th>
+                        <th>50</th>
+                        <th>57</th>
+                        <th>60</th>
+                        <th>63</th>
+                        <th>64</th>
+                        <th>70</th>
+                        <th>72</th>
+                        <th>80</th>
+                        <th>81</th>
+                        <th>89</th>
+                        <th>100</th>
+                        <th>117</th>
+                        <th>120</th>
+                        <th>126</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Count per Truss</td>
+                        <td>6</td>
+                        <td>24</td>
+                        <td>8</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>6</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>4</td>
+                        <td>2</td>
+                        <td>7</td>
+                        <td>10</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
         <div class="project-gallery">
             <figure>
                 <img src="sketch-howe-truss.jpg" alt="Preliminary Howe through-truss sketch and member force calculations">
@@ -289,11 +536,11 @@
             </figure>
             <figure>
                 <img src="sketch-bowstring-pratt.jpg" alt="Initial Group 10 bowstring Pratt truss front and top view sketch">
-                <figcaption>Initial bowstring Pratt truss elevation and top X-bracing plan evaluated before check-in.</figcaption>
+                <figcaption>Initial bowstring Pratt truss front elevation and top X-bracing sketch prior to check-in.</figcaption>
             </figure>
             <figure>
                 <img src="cad-layout.jpeg" alt="Bowstring Pratt truss geometry and layout">
-                <figcaption>Truss layout and member dimensions used during structural planning.</figcaption>
+                <figcaption>Truss layout and member geometry used during structural planning.</figcaption>
             </figure>
             <figure>
                 <img src="cad-model.jpeg" alt="3D SolidWorks bridge assembly model">
@@ -308,31 +555,122 @@
                 <figcaption>Dimensioned SolidWorks assembly showing 880.00 ± 0.50 mm length and 130.20 ± 0.50 mm height.</figcaption>
             </figure>
         </div>
+
         <div class="info-box">
             <p>
                 <strong>My contribution:</strong> Co-developed the SolidWorks CAD model and simulation setup,
                 assisted with cutting, drilling, and assembling the stirrer-stick and paper-clip structure, and
-                co-authored the technical report.
+                co-authored the technical report. Full document:
+                <a href="ENSC_385_Project_Report.pdf" target="_blank" rel="noopener noreferrer">ENSC_385_Project_Report.pdf ↗</a>.
             </p>
         </div>
     </section>
 
     <section class="project-section">
-        <h2>02. Structural Analysis &amp; Fabrication</h2>
+        <h2>03. Structural Analysis, SolidWorks FEA &amp; Fabrication</h2>
         <p>
-            Using method-of-joints equilibrium and weak-axis Euler buckling (I_min = bt³/12 = 0.6655 mm⁴, K = 1.0,
-            conservative E = 10 GPa), we predicted initial failure at 22.2 N (5.0 lb, rounded to ~23 N) via
-            buckling of the 126 mm middle-panel compression diagonals (|F_diag| = 0.184P, member capacity 4.14 N),
-            followed by the 63 mm arch segments beside the crown (~30.9 N bridge load) and 40 mm midspan top chord
-            (~56.1 N bridge load). A SolidWorks Simulation model with Yellow Birch properties (E = 13,900 MPa,
-            ν = 0.42, ρ = 670 kg/m³) and idealized pin/bonded connections yielded an upper-bound buckling load of ~31 N.
+            <strong>Analytical assumptions &amp; equilibrium:</strong> Each truss was analyzed carrying half the midspan
+            load (P/2) across the 700 mm clear span (pin and roller at x = ±350 mm; 90 mm overhangs assumed unloaded),
+            frictionless paper-clip pins, two-force axial members, cross-section b × t = 6.0 × 1.1 mm (A = 6.60 mm²),
+            pinned-pinned weak-axis buckling (K = 1.0, I_min = bt³/12 = 0.6655 mm⁴), a conservative E = 10 GPa
+            (10,000 N/mm²) versus Yellow Birch's 11–15 GPa handbook range, and ~1.4 N self-weight neglected.
+            Global equilibrium gives R_A = R_B = P/2 and R_truss = 0.25P per support, while method-of-joints vertical
+            shear equilibrium (R_truss + F_top sin θ_top + F_diag sin θ_diag = 0) shifts shear into the 126 mm
+            intermediate diagonals (θ_diag = 61.4°, |F_diag| = 0.184P) as the top chord flattens near the crown.
         </p>
         <p>
-            To avoid splitting sticks near existing factory holes (which averaged ~124 mm spacing), we selected
-            125–127 mm factory-spaced sticks for the 126 mm diagonals and accounted for 13 mm of end material
-            plus 1 mm kerf on cut pieces. All connections used uncoated paper-clip pins passed strictly through
-            1/16 in. holes with sanded round ends and no adhesives.
+            <strong>Buckling, pin-joint &amp; bending checks:</strong> Euler buckling of a single 126 mm diagonal gives
+            P_cr,126 = π²(10,000)(0.6655)/(126)² = 4.14 N, predicting bridge failure at P_fail = 4.14 / 0.184 = 22.5 N
+            (~5.0 lb or ~23 N), well below estimated ~45 N bearing/tear-out capacity at 1/16 in. holes. For 110 mm
+            cross-pieces (σ_u ≈ 100 MPa), mounting on edge (S_edge = 6.60 mm³, F_u = 24.0 N) provides 5.45× the
+            bending capacity of a flat stick (S_flat = 1.21 mm³, F_u = 4.4 N), and the 22 × 22 mm anchor distributes
+            load across midspan cross-pieces at x = 0, ±40 mm.
         </p>
+        <p>
+            <strong>SolidWorks CAD &amp; Simulation:</strong> Built from 19 stick part configurations (28–126 mm,
+            110 mm cross-pieces, and 123.8 mm sway diagonals) using Yellow Birch material properties (E = 13,900 N/mm²,
+            ν = 0.42, G = 1050 N/mm², ρ = 670 kg/m³, tensile strength 114 N/mm², compressive strength 56 N/mm²,
+            thermal conductivity 0.2256 W/(m·K), specific heat 1386 J/(kg·K)). Because bonded/pin connectors omit
+            real pin-hole clearance and joint compliance and E is 39% higher than 10 GPa, the idealized FEA model
+            gives an upper-bound buckling load of ~31 N.
+        </p>
+        <p>
+            <strong>Fabrication &amp; assembly:</strong> Cut pieces required hole-to-hole length L plus 13 mm of end
+            material (8 mm factory + 5 mm drilled) plus 1 mm kerf. We selected 125–127 mm factory-spaced sticks for
+            the 126 mm diagonals so we did not have to drill 1–3 mm beside a factory hole and split the wood.
+            Uncoated paper-clip pins passed strictly through 1/16 in. holes (never linked, wrapped, or glued), using
+            straight pins (stack thickness + 10 mm with 5 mm tails bent flat) sandwiching chords between two outer
+            web sticks and 3-leg bent pins (~40 mm wire) on deck/top bracing.
+        </p>
+
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Critical Compression Member</th>
+                        <th>Length (mm)</th>
+                        <th>Sticks</th>
+                        <th>Force Ratio |F/P|</th>
+                        <th>Member Capacity (N)</th>
+                        <th>Bridge Load at Failure (N)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Middle diagonals (1st)</td>
+                        <td>126</td>
+                        <td>1</td>
+                        <td>0.184</td>
+                        <td>4.14</td>
+                        <td>22.5 (≈ 5.0 lb)</td>
+                    </tr>
+                    <tr>
+                        <td>Arch segments beside crown (2nd)</td>
+                        <td>63</td>
+                        <td>1</td>
+                        <td>0.534</td>
+                        <td>16.5</td>
+                        <td>30.9</td>
+                    </tr>
+                    <tr>
+                        <td>Top chord at midspan (3rd)</td>
+                        <td>40</td>
+                        <td>1</td>
+                        <td>0.732</td>
+                        <td>41.1</td>
+                        <td>56.1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Cross-Piece Orientation (L = 110 mm, σ_u = 100 MPa)</th>
+                        <th>Section Modulus S (mm³)</th>
+                        <th>Ultimate Moment M_u (N·mm)</th>
+                        <th>Load Capacity F_u = 4M_u/L (N)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Flat (b = 6.0 mm, t = 1.1 mm)</td>
+                        <td>1.21</td>
+                        <td>121</td>
+                        <td>4.4</td>
+                    </tr>
+                    <tr>
+                        <td>On edge (t = 1.1 mm, b = 6.0 mm)</td>
+                        <td>6.60</td>
+                        <td>660</td>
+                        <td>24.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
         <div class="project-gallery">
             <figure>
                 <img src="assembly-progress.jpeg" alt="Assembling stirrer stick truss members">
@@ -350,42 +688,52 @@
     </section>
 
     <section class="project-section">
-        <h2>03. Load Testing &amp; Results</h2>
+        <h2>04. Load Testing, Failure Analysis &amp; Improvements</h2>
         <p>
-            Tested freely across the 700 mm clear span under progressive midspan loading, the bridge carried a
-            peak load of 2.00 kg (19.62 N)—within 11.8% of our 22.2 N analytical prediction (effective modulus
-            E_eff ≈ 8.8 GPa)—before breaking and twisting sideways at the side truss.
+            Tested freely across the 700 mm clear span under progressive midspan loading, Group 10 reached a peak
+            load of 2.00 kg (19.62 N)—11.8% below our 22.2 N analytical prediction, corresponding to an effective
+            modulus E_eff ≈ 8.8 GPa—before twisting sideways and breaking at the side truss. Ending top bracing
+            at x = ±240 mm for toy-truck clearance left the sloped outer top chords laterally unbraced, while
+            1.1–3.3 mm stick overlap offsets and pin-hole slack allowed out-of-plane racking and twist prior to
+            pure in-plane buckling.
         </p>
-        <table class="metrics-table">
-            <thead>
-                <tr>
-                    <th>Metric</th>
-                    <th>Analytical (E = 10 GPa)</th>
-                    <th>FEA (E = 13.9 GPa)</th>
-                    <th>Experimental</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Failure Load</td>
-                    <td>22.2 N (5.0 lb)</td>
-                    <td>~31 N (stiff pins)</td>
-                    <td>19.62 N (2.00 kg, -11.8%)</td>
-                </tr>
-                <tr>
-                    <td>Governing Location</td>
-                    <td>126 mm middle diagonals</td>
-                    <td>Middle diagonals</td>
-                    <td>Side truss / outer slope</td>
-                </tr>
-                <tr>
-                    <td>Failure Mode</td>
-                    <td>In-plane buckling</td>
-                    <td>Elastic buckling</td>
-                    <td>Sideways twisting &amp; break</td>
-                </tr>
-            </tbody>
-        </table>
+
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Analytical (E = 10 GPa)</th>
+                        <th>FEA (E = 13.9 GPa)</th>
+                        <th>Experiment</th>
+                        <th>Error vs. Analytical</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Failure load</td>
+                        <td>22.2 N (5.0 lb)</td>
+                        <td>~31 N (rigid pin)</td>
+                        <td>19.62 N (2.00 kg)</td>
+                        <td>-11.8%</td>
+                    </tr>
+                    <tr>
+                        <td>Failure location</td>
+                        <td>Middle diagonals</td>
+                        <td>Middle diagonals</td>
+                        <td>Side truss / outer slope</td>
+                        <td>Side weak point</td>
+                    </tr>
+                    <tr>
+                        <td>Failure mode</td>
+                        <td>In-plane buckling</td>
+                        <td>Elastic buckling</td>
+                        <td>Sideways twisting &amp; break</td>
+                        <td>Out-of-plane twist</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <!-- Uncomment below once load-test.mp4 is under 100 MB and pushed to GitHub -->
         <!--
@@ -395,20 +743,57 @@
         </video>
         <figcaption>Midspan load test progression and structural failure.</figcaption>
         -->
-    </section>
 
-    <section class="project-section">
-        <h2>04. Takeaways &amp; Recommended Improvements</h2>
-        <p>
-            Ending top bracing at x = ±240 mm for toy-truck clearance left the sloped outer top chords laterally
-            unbraced, while overlapping sticks (1.1–3.3 mm off-centerline) and minor hole play in 1/16 in. pins
-            permitted sideways twist before pure in-plane buckling occurred.
-        </p>
+        <h3>Recommended Improvements</h3>
         <ul class="project-list">
-            <li>Add lateral X-bracing and an on-edge cross-piece at x = ±280 mm (68 mm height) while keeping end portals open.</li>
-            <li>Reshape the top chord into a straight-sided peak from 50 mm at the supports to 133 mm at midspan to cut diagonal force roughly in half (targeting ~43 N capacity).</li>
-            <li>Double-stack critical compression members (126 mm diagonals and 63 mm upper arch sticks) and trim 90 mm table overhangs to 35 mm.</li>
+            <li><strong>Brace the outer top slopes (x = ±280 mm):</strong> Keep the end portal open at x = ±350 mm for toy-truck clearance, but add an on-edge top cross-piece and X-bracing at x = ±280 mm (68 mm height) to prevent sideways twisting.</li>
+            <li><strong>Reshape the top into a straight-sided peak (133 mm crown):</strong> Transitioning linearly from 50 mm at the table edges to 133 mm at midspan clears the 125 mm height requirement and roughly halves middle-diagonal force, raising theoretical capacity to ~43 N.</li>
+            <li><strong>Double-stack critical compression sticks:</strong> Stack 2 sticks in parallel on the 126 mm middle diagonals and 63 mm upper arch segments to double buckling capacity.</li>
+            <li><strong>Reclaim material from table overhangs:</strong> Shorten the low-force 90 mm table overhangs to 35 mm to free sticks for reinforcing middle panels and top bracing.</li>
         </ul>
+
+        <h3>Proposed Straight-Sided Peak Top-Chord Heights</h3>
+        <div class="table-wrap">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Distance from Centre (mm)</th>
+                        <th>0</th>
+                        <th>40</th>
+                        <th>80</th>
+                        <th>120</th>
+                        <th>160</th>
+                        <th>200</th>
+                        <th>240</th>
+                        <th>280</th>
+                        <th>320</th>
+                        <th>360</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Top Joint Height (mm)</td>
+                        <td>133</td>
+                        <td>124</td>
+                        <td>115</td>
+                        <td>105</td>
+                        <td>96</td>
+                        <td>87</td>
+                        <td>78</td>
+                        <td>68</td>
+                        <td>59</td>
+                        <td>50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top: 22px;">
+            <strong>Conclusion:</strong> Our team designed, fabricated, and load-tested an adhesive-free bowstring
+            Pratt truss bridge within all ENSC 385 constraints, reaching 2.00 kg (19.62 N) within 11.8% of our
+            22.2 N analytical prediction while demonstrating that lateral bracing near the supports is essential to
+            prevent out-of-plane twisting. References: Hibbeler (2022), Jannesar (2026), and USDA Forest Service (2021).
+        </p>
     </section>
 
     <div class="project-end">
