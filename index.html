@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -272,6 +271,13 @@
                     aria-pressed="false">
                 </button>
 
+                <button
+                    class="hero-dot"
+                    data-index="3"
+                    aria-label="Show Truss Bridge"
+                    aria-pressed="false">
+                </button>
+
             </div>
 
         </div>
@@ -302,7 +308,7 @@
             </div>
 
             <span class="section-count">
-                03 PROJECTS
+                04 PROJECTS
             </span>
 
         </div>
@@ -454,6 +460,56 @@
                         <span>Circuit Design</span>
                         <span>Electronics</span>
                         <span>Testing</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- PROJECT 04: TRUSS BRIDGE -->
+
+            <a href="projects/ensc385-bridge/"
+               class="project-card">
+
+                <div class="project-image">
+
+                    <img
+                        src="projects/ensc385-bridge/thumbnail.jpg"
+                        alt="ENSC 385 bowstring Pratt truss bridge">
+
+                    <span class="project-view">
+                        EXPLORE PROJECT ↗
+                    </span>
+
+                </div>
+
+                <div class="project-info">
+
+                    <div class="project-category">
+                        STRUCTURAL DESIGN & FEA
+                    </div>
+
+                    <div class="project-title-row">
+
+                        <h3>Truss Bridge</h3>
+
+                        <span class="project-number">
+                            04
+                        </span>
+
+                    </div>
+
+                    <p class="project-description">
+                        Designed, modeled in SolidWorks, and load-tested
+                        a 700 mm birch truss bridge without adhesives,
+                        comparing analytical buckling and FEA against test results.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>SolidWorks</span>
+                        <span>FEA & Statics</span>
+                        <span>Prototyping</span>
                     </div>
 
                 </div>
@@ -770,6 +826,16 @@ const heroProjects = [
         category: "CIRCUIT DESIGN · ELECTRONICS",
 
         link: "projects/am-radio/"
+    },
+
+    {
+        image: "projects/ensc385-bridge/thumbnail.jpg",
+
+        title: "TRUSS BRIDGE",
+
+        category: "STRUCTURAL DESIGN · FEA",
+
+        link: "projects/ensc385-bridge/"
     }
 
 ];
